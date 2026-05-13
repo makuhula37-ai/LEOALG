@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Algebra Academy | Interactive Algebra Lessons</title>
+    <!-- Google Fonts & simple reset for clean style -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #f7f9fc 0%, #eef2f7 100%);
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* Custom container */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* header area */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3c72, #2b4c7c);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #2c5368;
+            max-width: 720px;
+            margin: 0 auto;
+            background: rgba(255,255,240,0.5);
+            backdrop-filter: blur(4px);
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+        }
+
+        /* card grid */
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1);
+            transition: all 0.25s ease;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 28px 40px -18px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header {
+            padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+            background: white;
+        }
+
+        .card-header h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            display: inline-block;
+            background: linear-gradient(120deg, #1f4870, #1e3e64);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-left: 5px solid #3b82f6;
+            padding-left: 0.9rem;
+        }
+
+        .theory {
+            padding: 0.2rem 1.5rem 0rem 1.5rem;
+            font-size: 0.98rem;
+            color: #2c3e50;
+        }
+
+        .theory p {
+            margin: 0.75rem 0;
+        }
+
+        .example-box {
+            background: #f0f4fa;
+            margin: 1rem 1.5rem;
+            padding: 0.8rem 1rem;
+            border-radius: 1.2rem;
+            border-left: 4px solid #3b82f6;
+            font-family: 'Courier New', monospace;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #0a2f44;
+        }
+
+        .interactive-area {
+            padding: 0.2rem 1.5rem 1.5rem 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin: 0.8rem 0;
+            align-items: center;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            background: #e9edf2;
+            padding: 0.3rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+        }
+
+        input, select {
+            padding: 0.6rem 1rem;
+            border-radius: 2rem;
+            border: 1px solid #cbd5e1;
+            background: white;
+            font-family: 'Inter', monospace;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.2);
+        }
+
+        button {
+            background: #1e3a5f;
+            border: none;
+            padding: 0.5rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        button:hover {
+            background: #0f2c48;
+            transform: scale(0.97);
+        }
+
+        .result {
+            background: #e6f0ff;
+            margin-top: 1rem;
+            padding: 0.7rem 1rem;
+            border-radius: 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #0c4a6e;
+            border: 1px solid #bdd3ff;
+        }
+
+        .quiz-section {
+            background: linear-gradient(120deg, #ffffff, #fefce8);
+            border-radius: 2rem;
+            padding: 2rem 2rem;
+            margin-top: 1rem;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+            border: 1px solid #ffe2b5;
+        }
+
+        .quiz-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quiz-card {
+            background: #fff9ef;
+            border-radius: 1.8rem;
+            padding: 1.5rem;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin: 1rem 0 1.2rem 0;
+        }
+
+        .quiz-option {
+            background: #eef2ff;
+            padding: 0.6rem 1.2rem;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: 0.1s;
+            font-weight: 500;
+            border: 1px solid transparent;
+        }
+
+        .quiz-option:hover {
+            background: #d9e6ff;
+            transform: translateY(-2px);
+        }
+
+        .quiz-feedback {
+            font-weight: 500;
+            margin-top: 0.8rem;
+            padding: 0.5rem;
+            border-radius: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #5a6e7c;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        @media (max-width: 680px) {
+            .hero h1 { font-size: 2rem; }
+            .container { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <h1>📐 Algebra: The Language of Patterns</h1>
+        <p>Learn variables, equations & expressions — with interactive examples</p>
+    </div>
+
+    <!-- Grid of interactive algebra lessons -->
+    <div class="lessons-grid">
+        <!-- Card 1: Variables & Expressions -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🔤 Variables & Expressions</h2>
+            </div>
+            <div class="theory">
+                <p><strong>✦ Variable:</strong> a symbol (like <em>x</em>) for an unknown number.<br>
+                <strong>✦ Expression:</strong> combination of numbers, variables & operations.<br>
+                Example: <code>3x + 5</code> means "3 times x, plus 5".</p>
+            </div>
+            <div class="example-box">
+                📘 Evaluate: <strong>2x + 7</strong> when x = ?
+            </div>
+            <div class="interactive-area">
+                <div class="input-group">
+                    <label>x =</label>
+                    <input type="number" id="varValue" value="4" step="1">
+                    <button id="evalExprBtn">🗲 Evaluate Expression</button>
+                </div>
+                <div id="exprResult" class="result">
+                    💡 Click Evaluate — 2·x + 7 = ?
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 2: Solving Linear Equations -->
+        <div class="card">
+            <div class="card-header">
+                <h2>⚖️ Solving Equations</h2>
+            </div>
+            <div class="theory">
+                <p>Equation: two expressions equal (<em>2x + 3 = 11</em>).<br>
+                Goal: isolate <strong>x</strong> using inverse operations.</p>
+                <p style="font-size:0.85rem;">🔍 Eg: <strong>2x + 3 = 11</strong> → subtract 3 → 2x = 8 → divide by 2 → x = 4</p>
+            </div>
+            <div class="example-box">
+                🧩 Solve: <strong>3x - 5 = 16</strong>
+            </div>
+            <div class="interactive-area">
+                <div class="input-group">
+                    <label>Your solution: x =</label>
+                    <input type="number" id="solveXInput" placeholder="Enter number">
+                    <button id="checkSolveBtn">✓ Check Solution</button>
+                </div>
+                <div id="solveFeedback" class="result">
+                    ✏️ Type x and verify your algebra skills.
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 3: Distributive Property / Simplify -->
+        <div class="card">
+            <div class="card-header">
+                <h2>🌀 Distributive Property</h2>
+            </div>
+            <div class="theory">
+                <p>a(b + c) = ab + ac. Use to expand / factor expressions.<br>
+                Example: <strong>3(x + 4) = 3x + 12</strong></p>
+            </div>
+            <div class="example-box">
+                🧮 Simplify: <strong>5(2x + 3) - 4</strong>
+            </div>
+            <div class="interactive-area">
+                <div class="input-group">
+                    <label>Check simplified form:</label>
+                    <input type="text" id="distribAnswer" placeholder="e.g., 10x+11" style="font-family: monospace;">
+                    <button id="checkDistribBtn">🔍 Verify</button>
+                </div>
+                <div id="distribFeedback" class="result">
+                    Try: 5(2x+3)-4 = 10x + 15 - 4 = 10x + 11
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Extra: Quiz Zone for more algebra fun -->
+    <div class="quiz-section">
+        <div class="quiz-title">
+            🧠 Algebra Quick Quiz
+            <span style="font-size: 1rem;">Test your understanding</span>
+        </div>
+        <div class="quiz-card" id="quizContainer">
+            <!-- dynamic quiz, but we hardcode first question JS driven -->
+            <div class="quiz-question" id="quizQuestion"></div>
+            <div class="quiz-options" id="quizOptions"></div>
+            <button id="nextQuizBtn" style="background: #2c5a2e;">➡ Next Question</button>
+            <div id="quizFeedback" class="quiz-feedback" style="margin-top: 1rem;"></div>
+            <div id="quizScore" style="margin-top: 0.7rem; font-weight: 500;"></div>
+        </div>
+    </div>
+    <footer>
+        🌟 Algebra is a game of balance and logic — practice every day! <br> 
+        Interactive lab | Variables | Equations | Distributive law
+    </footer>
+</div>
+
+<script>
+    // ---------- Card 1: Variable Expression Evaluator ----------
+    const evalBtn = document.getElementById('evalExprBtn');
+    const varInput = document.getElementById('varValue');
+    const exprResultDiv = document.getElementById('exprResult');
+
+    function evaluateExpression() {
+        let xVal = parseFloat(varInput.value);
+        if (isNaN(xVal)) {
+            exprResultDiv.innerHTML = "⚠️ Please enter a valid number for x.";
+            return;
+        }
+        // expression: 2x + 7
+        let result = 2 * xVal + 7;
+        exprResultDiv.innerHTML = `✨ For x = ${xVal}, the expression <strong>2x + 7</strong> = <strong style="color:#1f6392;">${result}</strong>.`;
+    }
+    evalBtn.addEventListener('click', evaluateExpression);
+    // initial evaluation on load
+    evaluateExpression();
+
+    // ---------- Card 2: Solve equation 3x - 5 = 16  (expected: x = 7) ----------
+    const checkSolveBtn = document.getElementById('checkSolveBtn');
+    const solveInput = document.getElementById('solveXInput');
+    const solveFeedback = document.getElementById('solveFeedback');
+
+    function checkSolution() {
+        let userX = parseFloat(solveInput.value);
+        if (isNaN(userX)) {
+            solveFeedback.innerHTML = "❓ Please enter a numeric value for x.";
+            return;
+        }
+        const expected = 7;
+        const leftSide = 3 * userX - 5;
+        const rightSide = 16;
+        // Since equation is 3x -5 = 16, we check both sides but for teaching: does userX satisfy?
+        if (Math.abs(leftSide - rightSide) < 0.0001) {
+            solveFeedback.innerHTML = `✅ Perfect! 3·(${userX}) - 5 = ${leftSide} = 16. Great job isolating x!`;
+        } else {
+            solveFeedback.innerHTML = `❌ Not quite. 3·(${userX}) - 5 = ${leftSide}, but we need 16. Solve: 3x = 21 → x = 7. Try again!`;
+        }
+    }
+    checkSolveBtn.addEventListener('click', checkSolution);
+    
+    // also show expected on hint? optional live
+    solveInput.addEventListener('keypress', (e) => { if(e.key === 'Enter') checkSolution(); });
+
+    // ---------- Card 3: Distributive Property simplify 5(2x+3)-4 ----------
+    const distribAnswerInput = document.getElementById('distribAnswer');
+    const checkDistribBtn = document.getElementById('checkDistribBtn');
+    const distribFeedback = document.getElementById('distribFeedback');
+    
+    // correct simplified expression: "10x+11"  also accept "10x + 11" and spaces
+    function normalizeExpr(s) {
+        return s.replace(/\s/g, '').toLowerCase();
+    }
+    
+    function checkDistributive() {
+        let userAnswer = distribAnswerInput.value.trim();
+        if (userAnswer === "") {
+            distribFeedback.innerHTML = "📝 Write simplified form like '10x+11' or '10x + 11'.";
+            return;
+        }
+        const normalizedUser = normalizeExpr(userAnswer);
+        const correctNormalized = "10x+11";
+        // also allow '10*x+11'? robust check simple version support:
+        const altCorrect = "10*x+11";
+        if (normalizedUser === correctNormalized || normalizedUser === altCorrect || normalizedUser === "10x+11") {
+            distribFeedback.innerHTML = "🎉 Correct! 5(2x+3)-4 = 10x+15-4 = 10x+11. Master of distribution!";
+        } else {
+            distribFeedback.innerHTML = `⚠️ Not yet. 5(2x+3) = 10x + 15, then minus 4 → 10x + 11. Your answer: "${userAnswer}". Try again!`;
+        }
+    }
+    checkDistribBtn.addEventListener('click', checkDistributive);
+    
+    // ---------- QUIZ SECTION: interactive algebra quiz (MCQ) ----------
+    const quizQuestions = [
+        {
+            text: "Solve for x: x + 9 = 20",
+            options: ["x = 11", "x = 29", "x = 9", "x = 20"],
+            correct: 0   // index 0: x = 11
+        },
+        {
+            text: "Simplify: 4(2x - 3)",
+            options: ["8x - 12", "6x - 3", "8x - 3", "2x - 12"],
+            correct: 0   // 8x - 12
+        },
+        {
+            text: "If 5x = 45, what is the value of x?",
+            options: ["x = 5", "x = 9", "x = 8", "x = 7"],
+            correct: 1   // x = 9
+        },
+        {
+            text: "Which expression represents 'three times a number, decreased by 4'?",
+            options: ["4 - 3n", "3n - 4", "3(n - 4)", "3n + 4"],
+            correct: 1   // 3n - 4
+        },
+        {
+            text: "Expand: -2(3x - 5)",
+            options: ["-6x + 10", "-6x - 10", "6x - 10", "-6x -5"],
+            correct: 0   // -6x + 10
+        }
+    ];
+    
+    let currentQIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let selectedOptionIndex = null;
+    
+    const quizQuestionEl = document.getElementById('quizQuestion');
+    const quizOptionsEl = document.getElementById('quizOptions');
+    const nextQuizBtn = document.getElementById('nextQuizBtn');
+    const quizFeedbackDiv = document.getElementById('quizFeedback');
+    const quizScoreSpan = document.getElementById('quizScore');
+    
+    function loadQuizQuestion() {
+        // reset per-question state
+        quizAnswered = false;
+        selectedOptionIndex = null;
+        quizFeedbackDiv.innerHTML = "";
+        const qData = quizQuestions[currentQIndex];
+        quizQuestionEl.innerHTML = `${currentQIndex+1}. ${qData.text}`;
+        // generate options buttons
+        quizOptionsEl.innerHTML = "";
+        qData.options.forEach((opt, idx) => {
+            const optDiv = document.createElement('div');
+            optDiv.classList.add('quiz-option');
+            optDiv.textContent = opt;
+            optDiv.dataset.index = idx;
+            optDiv.addEventListener('click', () => handleOptionClick(idx, optDiv));
+            quizOptionsEl.appendChild(optDiv);
+        });
+        // update score display
+        quizScoreSpan.innerHTML = `🏆 Score: ${quizScore} / ${quizQuestions.length}`;
+        // re-enable next btn text if last etc
+        if (currentQIndex === quizQuestions.length - 1) {
+            nextQuizBtn.textContent = "🏁 Finish Quiz";
+        } else {
+            nextQuizBtn.textContent = "➡ Next Question";
+        }
+        // also remove any disable style
+        nextQuizBtn.disabled = false;
+    }
+    
+    function handleOptionClick(selectedIdx, element) {
+        if (quizAnswered) {
+            quizFeedbackDiv.innerHTML = "⚠️ You already answered this question! Click Next to continue.";
+            return;
+        }
+        // Remove highlight from all options
+        const allOpts = document.querySelectorAll('.quiz-option');
+        allOpts.forEach(opt => opt.style.background = "#eef2ff");
+        element.style.background = "#cbdffc";
+        element.style.border = "1px solid #3b82f6";
+        selectedOptionIndex = selectedIdx;
+        const qData = quizQuestions[currentQIndex];
+        const isCorrect = (selectedIdx === qData.correct);
+        if (isCorrect) {
+            quizScore++;
+            quizFeedbackDiv.innerHTML = `✅ Correct! ${qData.options[selectedIdx]} is right. +1 point 🎉`;
+            quizFeedbackDiv.style.color = "#166534";
+        } else {
+            const correctAnswerText = qData.options[qData.correct];
+            quizFeedbackDiv.innerHTML = `❌ Oops! The correct answer is "${correctAnswerText}". Better luck next round.`;
+            quizFeedbackDiv.style.color = "#b91c1c";
+        }
+        quizAnswered = true;
+        // update score display
+        quizScoreSpan.innerHTML = `🏆 Score: ${quizScore} / ${quizQuestions.length}`;
+    }
+    
+    function nextQuestion() {
+        if (!quizAnswered && currentQIndex < quizQuestions.length) {
+            quizFeedbackDiv.innerHTML = "⚠️ Please select an answer before moving to the next question.";
+            quizFeedbackDiv.style.color = "#b45309";
+            return;
+        }
+        if (currentQIndex < quizQuestions.length - 1) {
+            currentQIndex++;
+            loadQuizQuestion();
+        } else if (currentQIndex === quizQuestions.length - 1) {
+            // finish quiz, show summary message and reset? let's show final popup style but keep
+            if (!quizAnswered) {
+                quizFeedbackDiv.innerHTML = "⚠️ Please answer the last question to finish the quiz!";
+                return;
+            }
+            // End of quiz - final message and disable next, maybe reset button? but we can show restart option
+            quizFeedbackDiv.innerHTML = `✨ Quiz completed! Your final score: ${quizScore} / ${quizQuestions.length}. ✨<br> Refresh page to retry or click 'Restart Quiz' below.`;
+            const restartBtn = document.createElement('button');
+            restartBtn.textContent = "⟳ Restart Quiz";
+            restartBtn.style.marginLeft = "1rem";
+            restartBtn.style.background = "#3b5e7a";
+            restartBtn.onclick = () => restartQuiz();
+            if (!document.getElementById('restartQuizBtn')) {
+                restartBtn.id = "restartQuizBtn";
+                quizScoreSpan.parentNode?.appendChild(restartBtn);
+            }
+            nextQuizBtn.disabled = true;
+            return;
+        }
+    }
+    
+    function restartQuiz() {
+        currentQIndex = 0;
+        quizScore = 0;
+        quizAnswered = false;
+        selectedOptionIndex = null;
+        const existingRestart = document.getElementById('restartQuizBtn');
+        if(existingRestart) existingRestart.remove();
+        nextQuizBtn.disabled = false;
+        loadQuizQuestion();
+        quizFeedbackDiv.innerHTML = "Quiz restarted! Go ahead and challenge yourself.";
+        quizFeedbackDiv.style.color = "#1f6392";
+    }
+    
+    nextQuizBtn.addEventListener('click', nextQuestion);
+    
+    // manual css/ fix: also if user tries to answer again after finishing?
+    function initQuiz() {
+        loadQuizQuestion();
+    }
+    initQuiz();
+    
+    // additionally provide a little helper for card 1 expression also dynamic when typing?
+    varInput.addEventListener('change', evaluateExpression);
+    
+    // bonus practical: For the equation card, provide an extra hint hover inside?
+    const solveEquationHint = document.createElement('div');
+    solveEquationHint.className = 'result';
+    solveEquationHint.style.marginTop = '0.6rem';
+    solveEquationHint.style.fontSize = '0.8rem';
+    solveEquationHint.innerHTML = '💡 <strong>Hint:</strong> 3x - 5 = 16 → add 5 to both sides → 3x = 21 → divide by 3 → x = 7';
+    document.querySelector('#solveFeedback').parentNode.appendChild(solveEquationHint);
+    
+    // improve distributive placeholder suggestions
+    distribAnswerInput.placeholder = "e.g., 10x+11";
+    
+    // Little dynamic tip: for mobile usability.
+    console.log("Algebra teaching environment ready!");
+</script>
+</body>
+</html>
